@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monmouth County Points of Interest</title>
+    <meta
+      name="description"
+      content="Explore an interactive map of Monmouth County, New Jersey, with local landmarks, descriptions, and history."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <noscript>
+      <div class="noscript-banner">
+        This website needs JavaScript enabled to display the interactive map.
+      </div>
+    </noscript>
+
+    <div class="site-shell">
+      <header class="hero-card">
+        <div>
+          <p class="eyebrow">Interactive county map</p>
+          <h1>Monmouth County Points of Interest</h1>
+          <p class="hero-copy">
+            Open the map to explore notable landmarks across Monmouth County,
+            New Jersey. Click a place on the map or in the list to read a short
+            description and local history.
+          </p>
+        </div>
+
+        <div class="hero-note">
+          <p class="hero-note-label">Lightweight stack</p>
+          <p>
+            Built with Leaflet and OpenStreetMap tiles, with place details stored
+            locally for fast loading and simple hosting.
+          </p>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="map-card" aria-labelledby="map-title">
+          <div class="section-header">
+            <div>
+              <p class="section-label">Map view</p>
+              <h2 id="map-title">Monmouth County, New Jersey</h2>
+              <p class="section-copy">
+                The initial view fits the county area and shows curated points of
+                interest.
+              </p>
+            </div>
+
+            <button id="resetViewButton" class="secondary-button" type="button">
+              Reset county view
+            </button>
+          </div>
+
+          <div id="map" class="map-frame" aria-label="Map of Monmouth County"></div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="info-card" aria-labelledby="how-title">
+            <p class="section-label">Guide</p>
+            <h2 id="how-title">How to explore</h2>
+            <p>
+              Each marker represents a point of interest in Monmouth County.
+              Select any marker to open a popup and update the detail panel with
+              description and history.
+            </p>
+
+            <div>
+              <h3 class="mini-heading">Legend</h3>
+              <div id="legend" class="legend"></div>
+            </div>
+          </section>
+
+          <section class="info-card" aria-labelledby="list-title">
+            <div class="list-header">
+              <div>
+                <p class="section-label">Places</p>
+                <h2 id="list-title">Points of interest</h2>
+              </div>
+              <span id="poiCount" class="count-badge"></span>
+            </div>
+
+            <ul id="poiList" class="poi-list"></ul>
+          </section>
+
+          <section
+            id="detailPanel"
+            class="info-card detail-card"
+            aria-live="polite"
+            aria-labelledby="detail-title"
+          >
+            <p class="section-label">Details</p>
+            <h2 id="detail-title">Select a place</h2>
+            <p>
+              Choose a marker or a list item to see a description, category, and
+              brief history for that Monmouth County landmark.
+            </p>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        Map tiles © OpenStreetMap contributors · Built with Leaflet.
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
